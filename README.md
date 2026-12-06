@@ -2,75 +2,91 @@
 
 ![Portfolio screenshot](./portfolio-screenshot.png)
 
-A responsive, hand-coded portfolio for a front-end developer from Siliguri, India. It combines a dark, starfield-themed design with a few interactive touches: a physics-based comet on the Journey page, a searchable "Ask Sappy" assistant, and a contact form that delivers messages to Discord through a serverless function.
+A responsive portfolio for a front-end developer from Siliguri, India, built with React and Vite. It combines a dark, starfield-themed design with a few interactive touches: a physics-based comet on the Journey page, a searchable "Ask Sappy" assistant, and a contact form that delivers messages to Discord through a serverless function.
 
 **Live site:** [portfolio-saptashwa-ray.vercel.app](https://portfolio-saptashwa-ray.vercel.app)
 
 ## Features
 
-- **Responsive layout** with a mobile navigation menu and a shared container system
+- **Single-page app** with client-side routing (Home, About, Projects, Contact, Journey)
+- **Responsive layout** with a mobile navigation menu
 - **Journey page** with a story timeline and an interactive comet (mouse and touch drag, orbit and chase physics)
-- **"Ask Sappy"** search on the About page, which ranks answers from `data.json` by keyword relevance and offers suggestion chips
-- **Projects page** with cards linking to each GitHub repository
+- **"Ask Sappy"** search on the About page, which ranks answers from `public/data.json` by keyword relevance and offers suggestion chips
+- **Projects page** rendered from a data array, so adding a project is a one-entry change
 - **Contact form** with client-side and server-side validation, a honeypot spam field, a client cooldown, and clear success and error messages
 - **Accessibility**: semantic landmarks, form labels, visible keyboard focus, high-contrast text, and `prefers-reduced-motion` support
-- **Intro loader** shown once per browser session, not on every page
+- **Intro loader** shown once per browser session
 
 ## Tech Stack
 
 | Area | Tools |
 | --- | --- |
-| Front end | HTML5, CSS3 (custom properties, grid, flexbox), vanilla JavaScript |
+| Front end | React 18, React Router 6, CSS (custom properties, grid, flexbox) |
+| Tooling | Vite |
 | Backend | One Node.js serverless function (`api/contact.js`) |
 | Hosting | Vercel |
 | Icons and fonts | Font Awesome, Google Fonts (Albert Sans, Fira Code) |
-
-No build step or framework is required.
 
 ## Project Structure
 
 ```
 .
-├── index.html          # Home
-├── about.html          # About + "Ask Sappy"
-├── projects.html       # Project cards
-├── contact.html        # Contact form
-├── journey.html        # Story timeline + comet
-├── style.css           # Shared styles
-├── journey.css         # Journey-only styles
-├── common.js           # Loader (once per session) and mobile menu
-├── about.js            # Search and ranking logic
-├── contact.js          # Form submission
-├── journey.js          # Comet physics
-├── data.json           # Knowledge base for "Ask Sappy"
-├── favicon.svg
+├── index.html              # Vite entry HTML
+├── vite.config.mjs
+├── vercel.json             # SPA rewrite (keeps /api routes working)
 ├── package.json
-└── api/
-    └── contact.js      # Serverless function: validates and forwards to Discord
+├── api/
+│   └── contact.js          # Serverless function: validates and forwards to Discord
+├── public/
+│   ├── data.json           # Knowledge base for "Ask Sappy"
+│   └── favicon.svg
+└── src/
+    ├── main.jsx            # App entry and router
+    ├── App.jsx             # Route definitions
+    ├── components/
+    │   └── Layout.jsx      # Loader, navigation, mobile menu
+    ├── pages/
+    │   ├── Home.jsx
+    │   ├── About.jsx
+    │   ├── Projects.jsx
+    │   ├── Contact.jsx
+    │   └── Journey.jsx
+    ├── hooks/
+    │   └── useTitle.js     # Sets the document title per page
+    └── styles/
+        ├── style.css       # Shared styles
+        └── journey.css     # Journey-only styles
 ```
 
 ## Getting Started
 
-The site is static, so you can run it locally in two ways.
-
-**Front end only** (the contact form will not send):
+**Requirements:** Node.js 18 or newer.
 
 ```bash
 git clone https://github.com/sappyray663/portfolio.git
 cd portfolio
-npx serve .
+npm install
+npm run dev
 ```
 
-**Full site including the contact function** (requires the [Vercel CLI](https://vercel.com/docs/cli)):
+The dev server runs at `http://localhost:5173`. The contact form needs the serverless function, which `npm run dev` does not run. To test it locally, use the [Vercel CLI](https://vercel.com/docs/cli) instead:
 
 ```bash
 npm i -g vercel
 vercel dev
 ```
 
+### Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite dev server |
+| `npm run build` | Create a production build in `dist/` |
+| `npm run preview` | Preview the production build locally |
+
 ## Configuration
 
-The contact form posts to `/api/contact`, which forwards messages to a Discord channel. The webhook URL is stored as an environment variable and is never shipped to the browser.
+The contact form posts to `/api/contact`, which forwards messages to a Discord channel. The webhook URL is an environment variable and is never shipped to the browser.
 
 1. In Discord, open **Server Settings → Integrations → Webhooks** and create a webhook.
 2. In Vercel, open **Project → Settings → Environment Variables** and add:
@@ -81,19 +97,33 @@ The contact form posts to `/api/contact`, which forwards messages to a Discord c
 
 3. Redeploy.
 
-For local development with `vercel dev`, put the same variable in a `.env` file. This file is already listed in `.gitignore`.
+For local development with `vercel dev`, put the same variable in a `.env` file. It is already listed in `.gitignore`.
 
 > Never commit a webhook URL or any API key. If one is exposed, delete it and create a new one.
 
 ## Deployment
 
 1. Push the repository to GitHub.
-2. Import it in [Vercel](https://vercel.com/new). No framework preset or build command is needed.
+2. Import it in [Vercel](https://vercel.com/new). The Vite preset is detected automatically.
 3. Add the `DISCORD_WEBHOOK_URL` environment variable and deploy.
 
-## Customizing "Ask Sappy"
+`vercel.json` rewrites every non-API path to `index.html`, so direct links such as `/about` keep working after a refresh.
 
-Answers come from `data.json`. Each entry has this shape:
+## Customizing
+
+**Add a project:** add an object to the `PROJECTS` array in `src/pages/Projects.jsx`:
+
+```js
+{
+  name: 'Project Name',
+  icon: 'fa-laptop-code',          // any Font Awesome solid icon
+  description: 'One-sentence summary.',
+  tech: ['React', 'CSS'],
+  repo: 'https://github.com/sappyray663/repo-name',
+}
+```
+
+**Teach "Ask Sappy":** add an entry to `public/data.json`:
 
 ```json
 {
@@ -104,13 +134,13 @@ Answers come from `data.json`. Each entry has this shape:
 }
 ```
 
-Add entries or keywords to teach the assistant new topics. Matches in `keywords` count most, followed by `topic`, then `text`.
+Matches in `keywords` count most, followed by `topic`, then `text`.
 
 ## Roadmap
 
 - Screenshots and live-demo links on each project card
 - A dev notes section for tutorials and project retrospectives
-- Full-stack projects, as the learning path in the Journey page progresses
+- Full-stack projects, as the learning path on the Journey page progresses
 
 ## Author
 
