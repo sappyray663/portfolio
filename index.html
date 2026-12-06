@@ -3,51 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home | Saptashwa Ray</title>
+    <title>Saptashwa Ray | Portfolio</title>
     <meta name="description" content="Portfolio of Saptashwa Ray, a front-end developer building clean, responsive web experiences.">
-    <meta property="og:title" content="Home | Saptashwa Ray">
+    <meta property="og:title" content="Saptashwa Ray | Portfolio">
     <meta property="og:description" content="Portfolio of Saptashwa Ray, a front-end developer building clean, responsive web experiences.">
-    <link rel="icon" href="favicon.svg">
-    <script src="common.js"></script>
+    <link rel="icon" href="/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="style.css">
-    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <div class="loader" aria-hidden="true">
-        <h1>The Future starts here</h1>
-        <div class="floating-tech">
-            <span class="tech t1">HTML</span>
-            <span class="tech t2">CSS</span>
-            <span class="tech t3">JavaScript</span>
-            <span class="tech t4">Python</span>
-        </div>
-    </div>
-    <nav class="reveal"><div class="container nav-inner">
-        <a href="index.html" class="logo">Saptashwa Ray</a>
-        <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">&#9776;</button>
-        <ul class="nav-links" id="nav-links">
-            <li><a href="index.html" aria-current="page">HOME</a></li>
-            <li><a href="about.html">ABOUT</a></li>
-            <li><a href="projects.html">PROJECTS</a></li>
-            <li><a href="contact.html">CONTACT</a></li>
-        </ul>
-    </div></nav>
-    <main class="reveal">
-        <section class="hero">
-            <div class="container">
-                <h1 class="hero-title">Hi, I'm Saptashwa Ray</h1>
-                <p class="hero-subtitle">a Front end Developer</p>
-                <p class="hero-description">I create beautiful, functional web experiences with clean code and modern design.</p>
-                <div class="btn-row">
-                    <a href="projects.html" class="btn">View Projects</a>
-                    <a href="journey.html" class="btn">My Journey</a>
-                </div>
-            </div>
-        </section>
-    </main>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>

@@ -16,11 +16,11 @@
 .heading { display: block; font-size: 1.2rem; font-weight: 300; margin-bottom: 1.5rem; }
 
 .intro-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2.5rem; margin-bottom: clamp(4rem, 10vw, 8rem); }
-.intro h3 { font-family: var(--font-mono); font-size: 12px; font-weight: 300; margin-bottom: .5rem; color: #8795b0; }
+.intro h2 { font-family: var(--font-mono); font-size: 12px; font-weight: 300; margin-bottom: .5rem; color: #8795b0; }
 .intro p { font-size: .9rem; font-weight: 300; text-transform: uppercase; }
 
 .timeline-item { margin-bottom: clamp(4rem, 10vw, 8rem); }
-.timeline-content h3 {
+.timeline-content h2 {
     font-size: clamp(1.4rem, 4.5vw, 3.6rem); font-weight: 500; line-height: 1.15;
     color: #4b5b7c; text-align: right;
 }
@@ -29,5 +29,5 @@
     color: rgba(255, 255, 255, .75); text-transform: uppercase;
 }
 @media (max-width: 768px) {
-    .timeline-content h3 { text-align: left; }
+    .timeline-content h2 { text-align: left; }
 }
