@@ -1,37 +1,120 @@
-# Personal Portfolio Website
+# Saptashwa Ray | Personal Portfolio
 
-![Portfolio Screenshot](./portfolio-screenshot.png)
+![Portfolio screenshot](./portfolio-screenshot.png)
 
-"Code. Design. Innovate." — A personal digital space showcasing the intersection of clean design and elegant frontend development.
+A responsive, hand-coded portfolio for a front-end developer from Siliguri, India. It combines a dark, starfield-themed design with a few interactive touches: a physics-based comet on the Journey page, a searchable "Ask Sappy" assistant, and a contact form that delivers messages to Discord through a serverless function.
 
-This is the central hub for my professional digital identity. It is a fully responsive, semantic, and performant portfolio website designed to showcase my journey, projects, and skills as a developer. Built from the ground up, this site prioritizes user experience and clean aesthetics.
+**Live site:** [portfolio-saptashwa-ray.vercel.app](https://portfolio-saptashwa-ray.vercel.app)
 
-## 🌟 Key Features
+## Features
 
-The portfolio is structured into distinct, semantic sections to guide the visitor through my professional story:
+- **Responsive layout** with a mobile navigation menu and a shared container system
+- **Journey page** with a story timeline and an interactive comet (mouse and touch drag, orbit and chase physics)
+- **"Ask Sappy"** search on the About page, which ranks answers from `data.json` by keyword relevance and offers suggestion chips
+- **Projects page** with cards linking to each GitHub repository
+- **Contact form** with client-side and server-side validation, a honeypot spam field, a client cooldown, and clear success and error messages
+- **Accessibility**: semantic landmarks, form labels, visible keyboard focus, high-contrast text, and `prefers-reduced-motion` support
+- **Intro loader** shown once per browser session, not on every page
 
-- Responsive design
-- Projects showcase
-- About and skills section
-- Contact section
-- Clean UI
+## Tech Stack
 
-## 🛠️ Tech Stack & Philosophy
-- HTML
-- CSS
-- JavaScript
+| Area | Tools |
+| --- | --- |
+| Front end | HTML5, CSS3 (custom properties, grid, flexbox), vanilla JavaScript |
+| Backend | One Node.js serverless function (`api/contact.js`) |
+| Hosting | Vercel |
+| Icons and fonts | Font Awesome, Google Fonts (Albert Sans, Fira Code) |
 
-## Purpose
-This portfolio acts as a central place to showcase my work and GitHub projects as I grow as a developer.
+No build step or framework is required.
 
-🔗 Live Demo: https://portfolio-saptashwa-ray.netlify.app (netlify link)                                                                  
+## Project Structure
 
-🔗 Live Demo: https://portfolio-saptashwa-ray.vercel.app (vercel link)
+```
+.
+├── index.html          # Home
+├── about.html          # About + "Ask Sappy"
+├── projects.html       # Project cards
+├── contact.html        # Contact form
+├── journey.html        # Story timeline + comet
+├── style.css           # Shared styles
+├── journey.css         # Journey-only styles
+├── common.js           # Loader (once per session) and mobile menu
+├── about.js            # Search and ranking logic
+├── contact.js          # Form submission
+├── journey.js          # Comet physics
+├── data.json           # Knowledge base for "Ask Sappy"
+├── favicon.svg
+├── package.json
+└── api/
+    └── contact.js      # Serverless function: validates and forwards to Discord
+```
 
-## Future Improvements
-- A dedicated space for dev notes, technical tutorials, and project retrospectives.
+## Getting Started
 
-## 👨‍💻 Author
-Saptashwa Ray
+The site is static, so you can run it locally in two ways.
 
-Feel free to connect, collaborate, or provide feedback on the project!
+**Front end only** (the contact form will not send):
+
+```bash
+git clone https://github.com/sappyray663/portfolio.git
+cd portfolio
+npx serve .
+```
+
+**Full site including the contact function** (requires the [Vercel CLI](https://vercel.com/docs/cli)):
+
+```bash
+npm i -g vercel
+vercel dev
+```
+
+## Configuration
+
+The contact form posts to `/api/contact`, which forwards messages to a Discord channel. The webhook URL is stored as an environment variable and is never shipped to the browser.
+
+1. In Discord, open **Server Settings → Integrations → Webhooks** and create a webhook.
+2. In Vercel, open **Project → Settings → Environment Variables** and add:
+
+   | Name | Value |
+   | --- | --- |
+   | `DISCORD_WEBHOOK_URL` | your webhook URL |
+
+3. Redeploy.
+
+For local development with `vercel dev`, put the same variable in a `.env` file. This file is already listed in `.gitignore`.
+
+> Never commit a webhook URL or any API key. If one is exposed, delete it and create a new one.
+
+## Deployment
+
+1. Push the repository to GitHub.
+2. Import it in [Vercel](https://vercel.com/new). No framework preset or build command is needed.
+3. Add the `DISCORD_WEBHOOK_URL` environment variable and deploy.
+
+## Customizing "Ask Sappy"
+
+Answers come from `data.json`. Each entry has this shape:
+
+```json
+{
+  "id": "stack-frontend",
+  "topic": "Frontend Skills",
+  "text": "The answer shown to the visitor.",
+  "keywords": ["html", "css", "javascript"]
+}
+```
+
+Add entries or keywords to teach the assistant new topics. Matches in `keywords` count most, followed by `topic`, then `text`.
+
+## Roadmap
+
+- Screenshots and live-demo links on each project card
+- A dev notes section for tutorials and project retrospectives
+- Full-stack projects, as the learning path in the Journey page progresses
+
+## Author
+
+**Saptashwa Ray**
+[GitHub](https://github.com/sappyray663) · [LinkedIn](https://www.linkedin.com/in/saptashwa-ray-b9799134a/)
+
+Feedback and collaboration are welcome. Reach out through the contact form on the site.
