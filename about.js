@@ -1,39 +1,54 @@
-async function askAI() {
-    const queryInput = document.getElementById('ai-query');
-    const display = document.getElementById('ai-answer');
-    const query = queryInput.value.toLowerCase().trim();
+const STOP = new Set(['a','an','the','is','are','of','and','to','in','on','what','who','how','do','does','you','your','he','his','about','tell','me','can','with','for','sappy']);
+const form = document.getElementById('ai-form');
+const input = document.getElementById('ai-query');
+const display = document.getElementById('ai-answer');
+let DATA = null;
 
-    if (!query) return;
+async function loadData() {
+    if (DATA) return DATA;
+    const res = await fetch('data.json');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    DATA = await res.json();
+    return DATA;
+}
 
-    display.innerHTML = "Thinking...";
+const words = (s) => s.toLowerCase().split(/[^a-z0-9+#]+/).filter((w) => w && !STOP.has(w));
 
+function score(item, ws) {
+    const topic = item.topic.toLowerCase();
+    const text = item.text.toLowerCase();
+    let s = 0;
+    for (const w of ws) {
+        if (item.keywords.some((k) => k.toLowerCase().includes(w))) s += 3;
+        if (topic.includes(w)) s += 2;
+        if (text.includes(w)) s += 1;
+    }
+    return s;
+}
+
+function show(msg) {
+    const p = document.createElement('p');
+    p.className = 'fade-in';
+    p.textContent = msg; // textContent: no HTML injection
+    display.replaceChildren(p);
+}
+
+async function askAI(query) {
+    const ws = words(query);
+    if (!ws.length) return;
+    display.textContent = 'Thinking...';
     try {
-        // Fetch your existing data.json file
-        const response = await fetch('data.json');
-        const data = await response.json();
-
-        // Simple search logic: check if keywords exist in the text or topic
-        const match = data.find(item => 
-            item.text.toLowerCase().includes(query) || 
-    item.topic.toLowerCase().includes(query) ||
-    item.keywords.some(k => k.toLowerCase().includes(query))
-        );
-
-        setTimeout(() => {
-            if (match) {
-                display.innerHTML = `<p class="fade-in">${match.text}</p>`;
-            } else {
-                display.innerHTML = `<p class="fade-in">I don't have details on that yet. Try asking about "Siliguri", "music", or "coding".</p>`;
-            }
-        }, 500); // Small delay to feel like the AI is "thinking"
-
-    } catch (error) {
-        console.error("Error loading data:", error);
-        display.innerHTML = "Error connecting to the database.";
+        const data = await loadData();
+        const ranked = data.map((d) => ({ d, s: score(d, ws) })).filter((r) => r.s > 0).sort((a, b) => b.s - a.s);
+        show(ranked.length ? ranked[0].d.text : 'I don\'t have details on that yet. Try one of the suggestions above.');
+    } catch (err) {
+        console.error('Error loading data:', err);
+        show('Could not load the answers right now. Please try again later.');
     }
 }
 
-// Allow "Enter" key to trigger search
-document.getElementById('ai-query').addEventListener('keypress', (e) => {
-    if (e.key === 'Enter') askAI();
-});
+form.addEventListener('submit', (e) => { e.preventDefault(); askAI(input.value); });
+document.querySelectorAll('.chip').forEach((c) => c.addEventListener('click', () => {
+    input.value = c.dataset.q;
+    askAI(c.dataset.q);
+}));

@@ -3,69 +3,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Saptashwa Ray | Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Projects | Saptashwa Ray</title>
+    <meta name="description" content="Projects by Saptashwa Ray: a weather app, a Netflix clone, a calculator and this portfolio.">
+    <meta property="og:title" content="Projects | Saptashwa Ray">
+    <meta property="og:description" content="Projects by Saptashwa Ray: a weather app, a Netflix clone, a calculator and this portfolio.">
+    <link rel="icon" href="favicon.svg">
+    <script src="common.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
 </head>
 <body>
-
-    <div class="loader">
+    <div class="loader" aria-hidden="true">
         <h1>The Future starts here</h1>
         <div class="floating-tech">
-          <span class="tech t1">HTML</span>
-          <span class="tech t2">CSS</span>
-          <span class="tech t3">JavaScript</span>
-          <span class="tech t4">Python</span>
+            <span class="tech t1">HTML</span>
+            <span class="tech t2">CSS</span>
+            <span class="tech t3">JavaScript</span>
+            <span class="tech t4">Python</span>
         </div>
     </div>
-      
-    <!-- Navigation -->
-    <nav>
+    <nav class="reveal"><div class="container nav-inner">
+        <a href="index.html" class="logo">Saptashwa Ray</a>
+        <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">&#9776;</button>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="projects.html" aria-current="page">PROJECTS</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+        </ul>
+    </div></nav>
+    <main class="page reveal">
         <div class="container">
-            <a href="/index.html" class="logo">Saptashwa Ray</a>
-            <ul class="nav-links">
-                <li><a href="index.html">HOME</a></li>
-                <li><a href="about.html">ABOUT</a></li>
-                <li><a href="projects.html">PROJECT</a></li>
-                <li><a href="contact.html">CONTACT</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <h2 class="project-title">My Projects:</h2>
+            <h1 class="section-title">My Projects</h1>
             <div class="project-grid">
-                <div class="project-card">
-                    <div class="project-image">
-                        <i class="fas fa-laptop-code"></i>
-                    </div>
-                    <h3 class="project-name">SkyCast</h3>
-                    <p class="project-description">A Weather forecast website which shows temperature, chance of rain, wind speed.</p>
-                    <a href="https://github.com/sappyray663/Weather_app.git" target="_blank" class="project-link">View Project</a>
-                </div>
-                <div class="project-card">
-                    <div class="project-image">
-                        <i class="fas fa-laptop-code"></i>
-                    </div>
-                    <h3 class="project-name">Netflix-clone</h3>
-                    <p class="project-description">A Netflix clone built with HTML and CSS.</p>
-                    <a href="https://github.com/sappyray663/Netflix-clone.git" target="_blank" class="project-link">View Project</a>
-                </div>
-                <div class="project-card">
-                    <div class="project-image">
-                        <i class="fas fa-laptop-code"></i>
-                    </div>
-                    <h3 class="project-name">Modern-Calculator</h3>
-                    <p class="project-description">A calculator website built with HTML and CSS and JavaScript.</p>
-                    <a href="https://github.com/sappyray663/Modern-Calculator.git" target="_blank" class="project-link">View Project</a>
-                </div>
+                <article class="project-card">
+                    <div class="project-image"><i class="fas fa-cloud-sun" aria-hidden="true"></i></div>
+                    <h2 class="project-name">SkyCast</h2>
+                    <p class="project-description">A weather forecast website showing temperature, chance of rain and wind speed.</p>
+                    <a href="https://github.com/sappyray663/Weather_app" target="_blank" rel="noopener" class="project-link">View on GitHub</a>
+                </article>
+                <article class="project-card">
+                    <div class="project-image"><i class="fas fa-film" aria-hidden="true"></i></div>
+                    <h2 class="project-name">Netflix Clone</h2>
+                    <p class="project-description">A Netflix homepage clone built with HTML and CSS.</p>
+                    <div class="project-tech"><span>HTML</span><span>CSS</span></div>
+                    <a href="https://github.com/sappyray663/Netflix-clone" target="_blank" rel="noopener" class="project-link">View on GitHub</a>
+                </article>
+                <article class="project-card">
+                    <div class="project-image"><i class="fas fa-calculator" aria-hidden="true"></i></div>
+                    <h2 class="project-name">Modern Calculator</h2>
+                    <p class="project-description">A calculator web app built with HTML, CSS and JavaScript.</p>
+                    <div class="project-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                    <a href="https://github.com/sappyray663/Modern-Calculator" target="_blank" rel="noopener" class="project-link">View on GitHub</a>
+                </article>
+                <article class="project-card">
+                    <div class="project-image"><i class="fas fa-laptop-code" aria-hidden="true"></i></div>
+                    <h2 class="project-name">This Portfolio</h2>
+                    <p class="project-description">An interactive portfolio with a physics-based Journey page and a searchable "Ask Sappy" box.</p>
+                    <div class="project-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                    <a href="https://github.com/sappyray663/portfolio" target="_blank" rel="noopener" class="project-link">View on GitHub</a>
+                </article>
             </div>
         </div>
-    </section>
+    </main>
 </body>
 </html>
